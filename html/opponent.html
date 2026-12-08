@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opponent Scouting</title>
+    <link href="../css/style.css" type="text/css" rel="stylesheet">
+</head>
+
+<body>
+
+    <h1>Opponent Scouting</h1>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="opponent.html">Opponent Scouting</a>
+        <a href="practice.html">Practice Charting</a>
+        <a href="game.html">Game Charting</a>
+    </nav>
+
+    <p>Scout opposing special teams units and identify their tendencies before game day.</p>
+
+    <h2>Field Goals and Extra Points</h2>
+<p>Chart distance, hash, and result.</p>
+    <p>Track special teams performance during practice.</p>
+
+   <form>
+    <label>Distance:</label>
+    <input type="text" id="fgdistance" maxlength="2">
+
+    <label>Landmark:</label>
+    <select id="fglandmark">
+        <option>LH</option>
+        <option>LM</option>
+        <option>M</option>
+        <option>RM</option>
+        <option>RH</option>
+    </select>
+
+    <label>Result:</label>
+    <select id="fgresult">
+        <option>Made</option>
+        <option>Missed Left</option>
+        <option>Missed Right</option>
+        <option>Missed Short</option>
+        <option>Blocked</option>
+    </select>
+
+    <button type="button" onclick="addKick()">Add Kick</button>
+</form>
+
+<p id="fgstats">Attempts: 0 | Made: 0 | Percentage: 0%</p>
+
+<table id="fgtable">
+    <tr>
+        <th>Distance</th>
+        <th>Landmark</th>
+        <th>Result</th>
+    </tr>
+</table>
+
+    <h2>Kickoffs</h2>
+    <p>Chart distance, direction, and hang time.</p>
+
+<form>
+    <label>Distance:</label>
+    <input type="text" id="kodistance" maxlength="2">
+
+    <label>Direction:</label>
+    <select id="kodirection">
+        <option>Left</option>
+        <option>Middle</option>
+        <option>Right</option>
+    </select>
+
+    <label>Hang Time:</label>
+    <input type="text" id="kohangtime">
+
+    <label>Touchback:</label>
+    <select id="kotouchback">
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <button type="button" onclick="addKickoff()">Add Kickoff</button>
+</form>
+
+<p id="kostats">Total Kickoffs: 0</p>
+
+<table id="kotable">
+    <tr>
+        <th>Distance</th>
+        <th>Direction</th>
+        <th>Hang Time</th>
+        <th>Touchback</th>
+    </tr>
+</table>
+
+    <h2>Punts</h2>
+    <p>Chart punt distance, direction, and hang time.</p>
+
+<form>
+    <label>Distance:</label>
+    <input type="text" id="puntdistance" maxlength="2">
+
+    <label>Direction:</label>
+    <select id="puntdirection">
+        <option>Left</option>
+        <option>Middle</option>
+        <option>Right</option>
+    </select>
+
+    <label>Hang Time:</label>
+    <input type="text" id="punthangtime">
+
+    <label>Landmark:</label>
+    <select id="puntlandmark">
+        <option>LH</option>
+        <option>LM</option>
+        <option>M</option>
+        <option>RM</option>
+        <option>RH</option>
+    </select>
+
+    <button type="button" onclick="addPunt()">Add Punt</button>
+</form>
+
+<p id="puntstats">Total Punts: 0</p>
+
+<table id="punttable">
+    <tr>
+        <th>Distance</th>
+        <th>Direction</th>
+        <th>Hang Time</th>
+        <th>Landmark</th>
+    </tr>
+</table>
+
+<h2>Long Snapping</h2>
+<p>Chart field goal and punt snap accuracy, location, laces, and snap time.</p>
+
+<h3>Field Goal and PAT Snapping</h3>
+
+<form>
+    <label>Location:</label>
+    <select id="fglocation">
+        <option>On Target</option>
+        <option>Left</option>
+        <option>Right</option>
+        <option>High</option>
+        <option>Low</option>
+    </select>
+
+    <label>Laces:</label>
+    <select id="fglaces">
+        <option>Out</option>
+        <option>In</option>
+    </select>
+
+    <label>Snap Time:</label>
+    <input type="text" id="fgsnaptime">
+
+    <label>Operation Time:</label>
+    <input type="text" id="fgoperation">
+
+    <button type="button" onclick="addFGSnap()">Add Snap</button>
+</form>
+
+<table id="fgsnaptable">
+    <tr>
+        <th>Location</th>
+        <th>Laces</th>
+        <th>Snap Time</th>
+        <th>Operation Time</th>
+    </tr>
+</table>
+
+<h3>Punt Snapping</h3>
+
+<form>
+    <label>Location:</label>
+    <select id="puntlocation">
+        <option>On Target</option>
+        <option>Left</option>
+        <option>Right</option>
+        <option>High</option>
+        <option>Low</option>
+    </select>
+
+    <label>Snap Time:</label>
+    <input type="text" id="puntsnaptime">
+
+    <label>Result:</label>
+    <select id="puntsnapresult">
+        <option>Clean Catch</option>
+        <option>Bobble</option>
+        <option>Bad Snap</option>
+    </select>
+
+    <button type="button" onclick="addPuntSnap()">Add Snap</button>
+</form>
+
+<table id="puntsnaptable">
+    <tr>
+        <th>Location</th>
+        <th>Snap Time</th>
+        <th>Result</th>
+    </tr>
+</table>
+
+<h2>Kick Return Scouting</h2>
+<p>Track opposing kick returners and their tendencies.</p>
+
+<form>
+    <label>Returner #:</label>
+    <input type="text" id="krnumber" maxlength="2">
+
+    <label>Return Yard Avg:</label>
+    <input type="text" id="kryards">
+
+    <label>Direction:</label>
+    <select id="krdirection">
+        <option>Left</option>
+        <option>Middle</option>
+        <option>Right</option>
+    </select>
+
+    <label>Scheme:</label>
+    <select id="krscheme">
+        <option>Left Return</option>
+        <option>Middle Return</option>
+        <option>Right Return</option>
+        <option>Reverse</option>
+    </select>
+
+    <label>Scouting Notes:</label>
+    <textarea id="krnotes" rows="3" cols="30"></textarea>
+
+    <button type="button" onclick="addKickReturn()">Add Return</button>
+</form>
+
+<table id="krtable">
+    <tr>
+        <th>Returner #</th>
+        <th>Return Yard Avg</th>
+        <th>Direction</th>
+        <th>Scheme</th>
+        <th>Notes</th>
+    </tr>
+</table>
+
+<h2>Punt Return Scouting</h2>
+<p>Track opposing punt returners and their tendencies.</p>
+
+<form>
+    <label>Returner #:</label>
+    <input type="text" id="prnumber" maxlength="2">
+
+    <label>Return Yard Avg:</label>
+    <input type="text" id="pryards">
+
+    <label>Direction:</label>
+    <select id="prdirection">
+        <option>Left</option>
+        <option>Middle</option>
+        <option>Right</option>
+    </select>
+
+    <label>Result:</label>
+    <select id="prresult">
+        <option>Returned</option>
+        <option>Fair Catch</option>
+        <option>Muffed</option>
+        <option>Let Bounce</option>
+        <option>Fumble</option>
+    </select>
+
+    <label>Scouting Notes:</label>
+    <textarea id="prnotes" rows="3" cols="30"></textarea>
+
+    <button type="button" onclick="addPuntReturn()">Add Return</button>
+</form>
+
+<table id="prtable">
+    <tr>
+        <th>Returner #</th>
+        <th>Return Yard Avg</th>
+        <th>Direction</th>
+        <th>Result</th>
+        <th>Notes</th>
+    </tr>
+</table>
+
+<script src="../js/charting.js"></script>
+</body>
+</html>

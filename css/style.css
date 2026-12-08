@@ -1,0 +1,145 @@
+body {
+    background-color: #17212D;
+    color: white;
+    font-family: Arial;
+    margin: 20px;
+}
+
+h1 {
+    color: #D6A84B;
+    text-align: center;
+}
+
+h2 {
+    color: #D6A84B;
+}
+
+nav {
+    background-color: #D6A84B;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: #17212D;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #D6A84B;
+    color: #17212D;
+}
+
+th, td {
+    border: 1px solid white;
+    padding: 10px;
+    text-align: center;
+}
+
+form {
+    border: 2px solid #D6A84B;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+input, select {
+    padding: 8px;
+    margin: 5px;
+    font-size: 16px;
+    background-color: #17212D;
+    color: white;
+    border: 1px solid #D6A84B;
+}
+
+input {
+    width: 50px;
+}
+#opponent {
+    width: 150px;
+}
+
+input[type="date"] {
+    width: 150px;
+}
+textarea {
+    background-color: #17212D;
+    color: white;
+    border: 1px solid #D6A84B;
+    padding: 8px;
+    margin: 5px;
+    font-size: 16px;
+}
+@media only screen and (max-width: 767px) {
+    nav a {
+        display: block;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    table {
+        width: 100%;
+    }
+    textarea {
+        max-width: 90%;
+    }
+}
+img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 36px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+h3 {
+    font-size: 20px;
+    color: #D6A84B;
+}
+
+@font-face {
+    font-family: Anton;
+    src: url("../fonts/Anton-Regular.ttf");
+}
+
+h1, h2, h3 {
+    font-family: Anton, Arial;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+h1 {
+    animation: fadeIn 2s;
+}
